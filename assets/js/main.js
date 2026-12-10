@@ -121,7 +121,7 @@
             <span><small>Get it on</small><b>Google Play</b></span></a></div>
         <ul class="sh-feats">${a.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
       </div>
-      <nav class="sh-legal" aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a><a href="cloud-data.html">Cloud & Google data</a><a href="cloud-data.html#delete">Delete my data</a></nav>`;
+      <nav class="sh-legal" aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="cloud-data.html">Google User Data Access</a></nav>`;
     sheet.showModal();
     $(".sheet-body", sheet).scrollTop = 0;
     document.body.style.overflow = "hidden";

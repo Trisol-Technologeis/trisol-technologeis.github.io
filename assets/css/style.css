@@ -438,3 +438,8 @@ section { position: relative; }
   .legal-hero { padding-top: 120px; }
   .sh-legal { padding: 0 20px 28px; }
 }
+.legal-revised { margin-top: 24px; }
+.legal-revised p { display: inline-block; margin: 0; font-size: 13px; padding: 7px 13px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); }
+.legal-revised strong { color: var(--text); font-weight: 600; }
+.prose > p:first-child { margin-top: 0; }
+.prose ul { padding-left: 22px; }
