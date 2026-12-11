@@ -426,3 +426,82 @@ section { position: relative; }
 .legal-revised strong { color: var(--text); font-weight: 600; }
 .prose > p:first-child { margin-top: 0; }
 .prose ul { padding-left: 22px; }
+
+/* ---------- featured app (spotlight) ---------- */
+.nav-links a.nav-feature { display: inline-flex; align-items: center; gap: 8px; color: var(--text); }
+.nav-pip { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-3); box-shadow: 0 0 0 0 var(--accent-3); animation: ping 2s infinite; }
+.eyebrow-link { transition: border-color .3s, background .3s; }
+.eyebrow-link:hover { border-color: var(--accent-3); background: var(--surface-2); color: var(--text); }
+.fc-app { width: 38px; height: 38px; border-radius: 11px; }
+
+.spotlight { padding-top: 120px; }
+.spot-panel {
+  --hue: var(--accent-2);
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: clamp(28px, 5vw, 64px); border-radius: 40px;
+  border: 1px solid color-mix(in srgb, var(--hue) 45%, transparent);
+  background:
+    radial-gradient(900px 500px at 85% 0%, color-mix(in srgb, var(--hue) 38%, transparent), transparent 70%),
+    linear-gradient(160deg, color-mix(in srgb, var(--hue) 22%, var(--bg-2)), var(--bg-2) 60%);
+  box-shadow: 0 60px 120px -60px color-mix(in srgb, var(--hue) 70%, transparent);
+}
+.spot-glow {
+  position: absolute; z-index: -1; width: 520px; height: 520px; left: -160px; bottom: -220px; border-radius: 50%;
+  background: color-mix(in srgb, var(--accent-3) 30%, transparent); filter: blur(100px); pointer-events: none;
+}
+.spot-main { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(28px, 4vw, 56px); align-items: center; }
+.spot-copy .kicker { color: var(--accent-3); margin-bottom: 20px; }
+.spot-copy .kicker .dot { background: var(--accent-3); }
+.spot-app { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+.spot-app img { width: 72px; height: 72px; border-radius: 20px; box-shadow: 0 14px 30px -10px rgba(0,0,0,.6); }
+.spot-app h3 { font-size: 24px; margin: 0; }
+.spot-app h3 .muted { font-weight: 500; }
+.spot-app p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+.spot-app p b { color: var(--text); font-weight: 600; }
+.spot-copy .lead { margin-top: 20px; }
+.spot-offer { display: inline-flex; flex-direction: column; gap: 4px; margin-top: 28px; padding: 16px 22px; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--accent-3) 40%, transparent); background: color-mix(in srgb, var(--accent-3) 9%, transparent); }
+.spot-offer b { font: 800 clamp(26px, 3vw, 36px)/1 var(--font-display); letter-spacing: -.03em; background: linear-gradient(90deg, #fff, var(--accent-3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.spot-offer small { color: var(--muted); font-size: 12px; }
+.spot-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
+.spot-cta .btn { height: 60px; }
+.spot-banner { margin: 0; perspective: 1200px; }
+.spot-banner img {
+  width: 100%; height: auto; border-radius: 26px; border: 1px solid rgba(255,255,255,.16);
+  box-shadow: 0 50px 100px -30px rgba(0,0,0,.8), 0 0 0 8px rgba(255,255,255,.04);
+  transform: rotateY(-8deg) rotateX(3deg); transition: transform 1s var(--ease);
+}
+.spot-panel:hover .spot-banner img { transform: none; }
+.spot-feats { list-style: none; padding: 0; margin: clamp(36px, 5vw, 56px) 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.spot-feats li { padding: 22px; border-radius: 22px; background: rgba(255,255,255,.04); border: 1px solid var(--line); backdrop-filter: blur(8px); }
+.spot-ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: color-mix(in srgb, var(--hue) 30%, transparent); color: #fff; margin-bottom: 18px; }
+.spot-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.spot-feats b { display: block; font: 700 19px/1.2 var(--font-display); letter-spacing: -.02em; }
+.spot-feats p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+.spot-shots { display: flex; justify-content: center; gap: 16px; margin-top: 28px; }
+.spot-shots img { height: min(46svh, 420px); width: auto; border-radius: 20px; border: 1px solid var(--line); background: var(--bg); transition: transform .6s var(--ease); }
+.spot-shots img:nth-child(even) { margin-top: 28px; }
+.spot-shots img:hover { transform: translateY(-10px); }
+
+.card-flag { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: var(--hue); color: #fff; }
+.card.is-featured { border-color: color-mix(in srgb, var(--hue) 55%, transparent); }
+
+@media (max-width: 1080px) {
+  .spot-main { grid-template-columns: 1fr; }
+  .spot-banner img { transform: none; }
+  .spot-feats { grid-template-columns: 1fr 1fr; }
+  .spot-shots { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+  .spot-shots img { scroll-snap-align: start; flex: none; }
+  .spot-shots img:nth-child(even) { margin-top: 0; }
+}
+@media (max-width: 760px) {
+  .spotlight { padding-top: 80px; }
+  .spot-panel { border-radius: 28px; padding: 24px 18px; }
+  .spot-feats { gap: 10px; }
+  .spot-feats li { padding: 16px; }
+  .spot-ico { margin-bottom: 12px; }
+  .spot-feats b { font-size: 16px; }
+  .spot-feats p { font-size: 13px; }
+  .spot-shots img { height: 380px; }
+  .spot-cta .btn { width: 100%; justify-content: center; }
+  .nav-links a.nav-feature { color: var(--text); }
+}
